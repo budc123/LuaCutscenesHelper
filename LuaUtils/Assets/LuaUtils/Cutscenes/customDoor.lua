@@ -12,7 +12,6 @@ function onTalk()
     local mapData = engine.Scene.Session.MapData
     local roomName = mapData:getAt(vector2(target.X, target.Y)).Name
     local levelX, levelY = player.Position.X - level.Camera.Position.X, player.Position.Y - level.Camera.Position.Y
-    log(tostring(levelY))
     helpers.disableMovement()
     helpers.makeUnskippable()
     celeste.SpotlightWipe.FocusPoint = vector2(levelX, levelY - 8)
