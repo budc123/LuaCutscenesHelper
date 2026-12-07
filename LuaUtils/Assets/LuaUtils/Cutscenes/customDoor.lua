@@ -26,7 +26,7 @@ function onTalk()
     helpers.makeUnskippable()
     celeste.SpotlightWipe.FocusPoint = vector2(levelX, levelY - 8)
     celeste.SpotlightWipe(engine.Scene, false, nil)
-    wait(1.8)
+    helpers.wait(1.8)
     helpers.teleportTo(target.X, target.Y, roomName, "None")
 end
 
