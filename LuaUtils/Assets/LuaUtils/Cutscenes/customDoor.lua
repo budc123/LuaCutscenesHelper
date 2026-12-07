@@ -3,6 +3,8 @@ local engine = require("#monocle.engine")
 local celeste = require("#celeste")
 local luaHelper = require("#Celeste.Mod.LuaCutscenes.LuaHelper")
 
+local internal = loadCelesteAsset("Assets/LuaUtils/internal")
+
 local node = arguments
 
 local level = helpers.getRoom()
@@ -10,14 +12,14 @@ local level = helpers.getRoom()
 function onTalk()
     local target = celeste.CutsceneNode.Find(node)
     if target == nil then
-        helpers.log("Unable to find valid cutscene node! Is the node linked to this room correctly?")
+        internal.error("Unable to find valid cutscene node! Is the node linked to this room correctly?")
         return
     end
     target = target.position
     local mapData = engine.Scene.Session.MapData
     local roomName = mapData:getAt(vector2(target.X, target.Y))
     if roomName == nil then
-        helpers.log("Room data invalid! Is the node positioned above a valid room?")
+        internal.error("Room data invalid! Is the node positioned above a valid room?")
         return
     end
     roomName = roomName.Name
