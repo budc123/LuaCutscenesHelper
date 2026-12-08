@@ -1,5 +1,7 @@
-- Name: LuaUtils
-  Version: 0.0.1
+- Name: BudcLuaUtils
+  Version: 1.0.0
   Dependencies:
     - Name: Everest
-      Version: 1.5637.0
+      Version: 1.0.0
+    - Name: LuaCutscenes
+      Version: 0.1.9

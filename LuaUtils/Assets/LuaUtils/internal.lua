@@ -19,6 +19,7 @@ function internal.error(message, levelOffset)
         "in file " .. info.short_src ..
         ":" .. tostring(info.currentline)
     celesteMod.logger.log(celesteMod.LogLevel.Error, namespace, output)
+    helpers.say("BUDC_LUAUTILS_ERRORMESSAGE")
 end
 
 return internal

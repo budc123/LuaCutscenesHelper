@@ -10,6 +10,7 @@ local node = arguments
 local level = helpers.getRoom()
 
 function onTalk()
+    helpers.disableMovement()
     local target = celeste.CutsceneNode.Find(node)
     if target == nil then
         internal.error("Unable to find valid cutscene node! Is the node linked to this room correctly?")
@@ -24,7 +25,6 @@ function onTalk()
     end
     roomName = roomName.Name
     local levelX, levelY = player.Position.X - level.Camera.Position.X, player.Position.Y - level.Camera.Position.Y
-    helpers.disableMovement()
     helpers.makeUnskippable()
     celeste.SpotlightWipe.FocusPoint = vector2(levelX, levelY - 8)
     celeste.SpotlightWipe(engine.Scene, false, nil)
